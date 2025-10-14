@@ -277,7 +277,13 @@ class MonoWebViewState extends State<MonoWebView> {
     if (key != null) {
       switch (key) {
         case "mono.connect.widget.account_linked":
-          var response = body['response'];
+          dynamic response;
+          // Body can have response and data objects
+          if (body['response'] != null) {
+            response = body['response'];
+          } else if (body['data'] != null) {
+            response = body['data'];
+          }
           if (response == null) return;
           var code = response['code'];
           if (widget.onSuccess != null) widget.onSuccess!(code);
